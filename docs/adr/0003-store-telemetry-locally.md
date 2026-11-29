@@ -1,5 +1,7 @@
 # ADR 0003: Keep Local Telemetry Ephemeral
 
+**Language:** **English (US)** | [Português (Brasil)](0003-store-telemetry-locally.pt-BR.md)
+
 - **Status:** Accepted
 - **Date:** 2026-08-21
 
