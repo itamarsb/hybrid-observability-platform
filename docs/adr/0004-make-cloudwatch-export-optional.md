@@ -1,5 +1,7 @@
 # ADR 0004: Make AWS Export Optional
 
+**Language:** **English (US)** | [Português (Brasil)](0004-make-cloudwatch-export-optional.pt-BR.md)
+
 - **Status:** Accepted
 - **Date:** 2026-08-21
 
