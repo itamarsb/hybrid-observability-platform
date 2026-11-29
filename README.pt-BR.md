@@ -223,6 +223,8 @@ correlacionados.
 
 ![Visão geral da aplicação sob carga controlada](docs/screenshots/grafana/application-overview-under-load.png)
 
+Consulte o [guia de observabilidade da aplicação](docs/operations/application-observability.pt-BR.md) para interpretar os indicadores e investigar erros.
+
 ## Controles operacionais e de segurança
 
 - O modo local é o padrão seguro.

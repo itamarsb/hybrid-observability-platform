@@ -1,5 +1,7 @@
 # Application Observability
 
+**Language:** **English (US)** | [Português (Brasil)](application-observability.pt-BR.md)
+
 ## Purpose
 
 The `Application Overview` dashboard provides a request-centered view of the instrumented

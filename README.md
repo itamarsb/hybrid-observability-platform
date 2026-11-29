@@ -222,6 +222,8 @@ correlated structured logs.
 
 ![Application overview under controlled load](docs/screenshots/grafana/application-overview-under-load.png)
 
+See the [application observability guide](docs/operations/application-observability.md) for indicator interpretation and error investigation.
+
 
 ## Guardrails
 
