@@ -1,5 +1,7 @@
 # ADR 0002: Use a Local Grafana Observability Stack
 
+**Language:** **English (US)** | [Português (Brasil)](0002-use-prometheus-instead-of-mimir.pt-BR.md)
+
 - **Status:** Accepted
 - **Date:** 2026-08-21
 
