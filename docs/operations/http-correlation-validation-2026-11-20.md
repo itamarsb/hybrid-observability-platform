@@ -1,5 +1,7 @@
 # Local HTTP Correlation Validation — 2026-11-20
 
+**Language:** **English (US)** | [Português (Brasil)](http-correlation-validation-2026-11-20.pt-BR.md)
+
 ## Scope
 
 A local integration run verified the six-service Docker Compose deployment and

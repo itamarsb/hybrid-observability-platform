@@ -132,7 +132,7 @@ consulte o [Runbook de investigação de erros HTTP](docs/operations/http-error-
 O runbook documenta o fluxo de investigação manual. A verificação automatizada da correlação
 por requisição está implementada no validador local; seu primeiro ensaio de integração local
 bem-sucedido está documentado no
-[Registro de validação da correlação HTTP](docs/operations/http-correlation-validation-2026-11-20.md).
+[Registro de validação da correlação HTTP](docs/operations/http-correlation-validation-2026-11-20.pt-BR.md).
 
 Para executar a aplicação isoladamente, consultar os endpoints e executar os testes de desenvolvimento, consulte a [documentação da aplicação](app/README.pt-BR.md).
 
@@ -207,7 +207,7 @@ da aplicação ao Prometheus, dos logs ao Loki e dos traces ao Tempo.
 
 ![Validação bem-sucedida da stack local](docs/screenshots/validation/local-stack-validation-success.png)
 
-Um [registro separado de validação local da correlação HTTP](docs/operations/http-correlation-validation-2026-11-20.md)
+Um [registro separado de validação local da correlação HTTP](docs/operations/http-correlation-validation-2026-11-20.pt-BR.md)
 documenta uma execução bem-sucedida com 16/16 verificações aprovadas e 11 testes unitários
 aprovados em 20/11/2026 (2026-11-20). A captura de tela acima pertence a uma execução
 anterior e não deve ser interpretada como evidência da execução mais recente de 16 verificações.

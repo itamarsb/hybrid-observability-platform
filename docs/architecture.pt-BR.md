@@ -101,7 +101,7 @@ exige o mesmo ID de trace na resposta HTTP, no log estruturado de erro do Loki e
 em um span de servidor correspondente no Tempo. As métricas do Prometheus
 permanecem como evidências agregadas por rota, e não como um vínculo individual
 por requisição. Uma execução local bem-sucedida da stack completa está documentada
-no [Registro de validação da correlação HTTP](operations/http-correlation-validation-2026-11-20.md).
+no [Registro de validação da correlação HTTP](operations/http-correlation-validation-2026-11-20.pt-BR.md).
 
 Consulte o [Runbook de investigação de erros HTTP](operations/http-error-investigation.md)
 e a [Validação da stack local](operations/local-stack-validation.md).

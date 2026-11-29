@@ -86,7 +86,7 @@ respectivos back-ends e agora inclui uma verificação de HTTP 503 específica p
 requisição, utilizando o ID de trace retornado pela API. Essa verificação possui
 cobertura de testes unitários isolados e uma execução de integração local bem-sucedida
 documentada, com 16/16 verificações aprovadas em 2026-11-20 (consulte o
-[Registro de validação da correlação HTTP](http-correlation-validation-2026-11-20.md)).
+[Registro de validação da correlação HTTP](http-correlation-validation-2026-11-20.pt-BR.md)).
 O Prometheus fornece métricas HTTP no nível da rota; diferentemente dos logs e
 traces, essas métricas agregadas não são associadas pelo ID de trace.
 
