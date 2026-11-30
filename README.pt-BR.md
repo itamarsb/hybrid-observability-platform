@@ -128,7 +128,7 @@ Para os critérios completos de validação e orientações de diagnóstico, con
 [Validação da stack local](docs/operations/local-stack-validation.md).
 
 Para investigar uma falha HTTP de uma requisição específica utilizando Prometheus, Loki e Tempo,
-consulte o [Runbook de investigação de erros HTTP](docs/operations/http-error-investigation.md).
+consulte o [Runbook de investigação de erros HTTP](docs/operations/http-error-investigation.pt-BR.md).
 O runbook documenta o fluxo de investigação manual. A verificação automatizada da correlação
 por requisição está implementada no validador local; seu primeiro ensaio de integração local
 bem-sucedido está documentado no

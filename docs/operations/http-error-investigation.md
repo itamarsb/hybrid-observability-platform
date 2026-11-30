@@ -1,5 +1,7 @@
 # HTTP Error Investigation Runbook
 
+**Language:** **English (US)** | [Português (Brasil)](http-error-investigation.pt-BR.md)
+
 ## Purpose and scope
 
 Investigate a controlled HTTP error in the local FastAPI workload by moving from

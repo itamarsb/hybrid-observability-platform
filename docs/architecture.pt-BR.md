@@ -103,5 +103,5 @@ permanecem como evidências agregadas por rota, e não como um vínculo individu
 por requisição. Uma execução local bem-sucedida da stack completa está documentada
 no [Registro de validação da correlação HTTP](operations/http-correlation-validation-2026-11-20.pt-BR.md).
 
-Consulte o [Runbook de investigação de erros HTTP](operations/http-error-investigation.md)
+Consulte o [Runbook de investigação de erros HTTP](operations/http-error-investigation.pt-BR.md)
 e a [Validação da stack local](operations/local-stack-validation.md).

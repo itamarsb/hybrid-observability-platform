@@ -79,7 +79,7 @@ Esse fluxo de trabalho utiliza o ID de trace compartilhado pelo OpenTelemetry
 para passar de um sintoma no nível do serviço a evidências no nível da requisição.
 Para as consultas exatas em PromQL e LogQL, exercícios controlados de HTTP 503/502/504,
 critérios de evidência e diagnóstico de falhas, siga o
-[Runbook de investigação de erros HTTP](http-error-investigation.md).
+[Runbook de investigação de erros HTTP](http-error-investigation.pt-BR.md).
 
 O validador local verifica se as métricas, os logs e os traces chegam aos seus
 respectivos back-ends e agora inclui uma verificação de HTTP 503 específica por

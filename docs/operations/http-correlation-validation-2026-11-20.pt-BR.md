@@ -127,6 +127,6 @@ python .\scripts\validate-local-stack.py --telemetry-timeout 120
 ```
 
 Para o fluxo de investigação, consulte o
-[Runbook de investigação de erros HTTP](http-error-investigation.md).
+[Runbook de investigação de erros HTTP](http-error-investigation.pt-BR.md).
 Para os pré-requisitos do validador e os procedimentos de limpeza, consulte a
 [Validação da stack local](local-stack-validation.md).
