@@ -1,5 +1,7 @@
 # Local Stack Validation
 
+**Language:** **English (US)** | [Português (Brasil)](local-stack-validation.pt-BR.md)
+
 ## Purpose
 
 The local stack validator provides a reproducible end-to-end check of the Hybrid

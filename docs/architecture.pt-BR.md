@@ -104,4 +104,4 @@ por requisição. Uma execução local bem-sucedida da stack completa está docu
 no [Registro de validação da correlação HTTP](operations/http-correlation-validation-2026-11-20.pt-BR.md).
 
 Consulte o [Runbook de investigação de erros HTTP](operations/http-error-investigation.pt-BR.md)
-e a [Validação da stack local](operations/local-stack-validation.md).
+e a [Validação da stack local](operations/local-stack-validation.pt-BR.md).

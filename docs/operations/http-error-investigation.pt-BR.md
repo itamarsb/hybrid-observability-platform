@@ -248,6 +248,6 @@ descritos como funcionalidades implementadas.
 ## Referências
 
 - [Observabilidade da aplicação](application-observability.pt-BR.md)
-- [Validação da stack local](local-stack-validation.md)
+- [Validação da stack local](local-stack-validation.pt-BR.md)
 - [Configuração da navegação de traces para logs no Grafana](https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/configure-trace-to-logs/)
 - [Consultas LogQL do Grafana Loki](https://grafana.com/docs/loki/latest/query/log_queries/)

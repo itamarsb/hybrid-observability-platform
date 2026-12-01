@@ -125,7 +125,7 @@ Não adicione `--volumes` ou `-v`, a menos que a exclusão permanente de todos o
 do projeto seja intencional.
 
 Para os critérios completos de validação e orientações de diagnóstico, consulte
-[Validação da stack local](docs/operations/local-stack-validation.md).
+[Validação da stack local](docs/operations/local-stack-validation.pt-BR.md).
 
 Para investigar uma falha HTTP de uma requisição específica utilizando Prometheus, Loki e Tempo,
 consulte o [Runbook de investigação de erros HTTP](docs/operations/http-error-investigation.pt-BR.md).
