@@ -36,7 +36,7 @@ Dashboards > Hybrid Observability Platform > Application Overview
 ## Painéis do dashboard
 
 | Painel | Significado |
-|---|---|
+| --- | --- |
 | Request Rate | Requisições HTTP por segundo para as rotas selecionadas |
 | Error Rate | Percentual de requisições que retornam um código de status HTTP 5xx |
 | Latency P95 | Duração abaixo da qual 95% das requisições HTTP foram concluídas |

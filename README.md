@@ -2,7 +2,13 @@
 
 **Language:** **English (US)** | [Português (Brasil)](README.pt-BR.md)
 
-[![Application CI](https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/app-ci.yml/badge.svg?branch=main)](https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/app-ci.yml)
+[![Application CI][application-ci-badge]][application-ci-link]
+[![Markdown Lint][markdown-lint-badge]][markdown-lint-link]
+
+[application-ci-badge]: https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/app-ci.yml/badge.svg?branch=main
+[application-ci-link]: https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/app-ci.yml
+[markdown-lint-badge]: https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/markdown-lint.yml/badge.svg?branch=main
+[markdown-lint-link]: https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/markdown-lint.yml
 
 A local-first observability platform that collects metrics, logs, and traces from an
 instrumented FastAPI service through OpenTelemetry. Prometheus, Loki, Tempo, and Grafana
@@ -44,7 +50,7 @@ Local storage is the default. The future AWS export must be enabled explicitly a
 not replace the local backends.
 
 | Signal | Source | Current local destination | Planned AWS destination |
-|:---:|:---:|:---:|:---:|
+| :---: | :---: | :---: | :---: |
 | Metrics | FastAPI / Collector | Prometheus | CloudWatch Metrics |
 | Logs | FastAPI / containers | Loki | CloudWatch Logs |
 | Traces | FastAPI | Tempo | AWS X-Ray |
@@ -56,7 +62,7 @@ and telemetry flows.
 ## Technology stack
 
 | Area | Technology | Status |
-|:---:|:---:|:---:|
+| :---: | :---: | :---: |
 | Reference workload | Python, FastAPI, Uvicorn | Implemented |
 | Instrumentation and collection | OpenTelemetry SDK and Collector | Implemented |
 | Metrics | Prometheus | Implemented |
@@ -111,7 +117,7 @@ and preserves all named volumes.
 After validation, open:
 
 | Interface | URL |
-|:---:|:---:|
+| :---: | :---: |
 | Application API documentation | <http://127.0.0.1:8000/docs> |
 | Grafana | <http://127.0.0.1:3000> |
 | Prometheus | <http://127.0.0.1:9090> |
@@ -138,7 +144,8 @@ correlation verification is implemented in the local validator; its first
 successful local integration run is documented in the
 [HTTP Correlation Validation Record](docs/operations/http-correlation-validation-2026-11-20.md).
 
-For standalone application execution, endpoints, and development tests, see the [application documentation](app/README.md).
+For standalone application execution, endpoints, and development tests, see the
+[application documentation](app/README.md).
 
 ## Operating modes
 
@@ -157,7 +164,8 @@ duplication of all telemetry.
 
 ```text
 .
-├── .github/workflows/        # Application CI
+├── .github/workflows/        # Application CI and Markdown lint
+├── .markdownlint.yaml        # Markdown formatting policy
 ├── app/                      # Instrumented FastAPI service and tests
 ├── docs/
 │   ├── adr/                  # Architecture decision records
@@ -226,8 +234,8 @@ correlated structured logs.
 
 ![Application overview under controlled load](docs/screenshots/grafana/application-overview-under-load.png)
 
-See the [application observability guide](docs/operations/application-observability.md) for indicator interpretation and error investigation.
-
+See the [application observability guide](docs/operations/application-observability.md) for indicator interpretation and
+error investigation.
 
 ## Guardrails
 
@@ -283,13 +291,7 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 ## 📈 Repository Metrics
 
-<p align="center">
+[![Flag Counter][visitor-counter-image]][visitor-counter-link]
 
-<a href="https://info.flagcounter.com/2wro"><img src="https://s05.flagcounter.com/count/2wro/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_120/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a>
-
-</p>
-
-
-
-
-
+[visitor-counter-image]: https://s05.flagcounter.com/count/2wro/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_120/viewers_0/labels_1/pageviews_1/flags_0/percent_0/
+[visitor-counter-link]: https://info.flagcounter.com/2wro

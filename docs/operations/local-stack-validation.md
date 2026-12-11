@@ -118,7 +118,7 @@ should not be presented as proof of the newer correlation check.
 After a successful run, the main local interfaces are:
 
 | Component | URL |
-|---|---|
+| --- | --- |
 | Application API documentation | <http://127.0.0.1:8000/docs> |
 | Grafana | <http://127.0.0.1:3000> |
 | Prometheus | <http://127.0.0.1:9090> |
@@ -183,4 +183,3 @@ using a port with:
 ```powershell
 Get-NetTCPConnection -LocalPort <port-number>
 ```
-

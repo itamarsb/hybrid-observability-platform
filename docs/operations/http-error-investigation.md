@@ -175,7 +175,7 @@ provisioned `tracesToLogsV2` mapping uses `service.name` /
 Exercise either scenario with the same metrics-to-logs-to-traces sequence:
 
 | Request | Expected HTTP status | Expected application log |
-|---|---|---|
+| --- | --- | --- |
 | `/api/v1/scenarios/dependency?outcome=failure` | 502 | `dependency_failure` |
 | `/api/v1/scenarios/dependency?outcome=timeout` | 504 | `dependency_timeout` |
 
@@ -190,7 +190,7 @@ Record the following in a sanitized issue, test report, or reviewed evidence
 set **only after observing it in the running platform**:
 
 | Evidence | Acceptance criterion |
-|---|---|
+| --- | --- |
 | HTTP response | Expected 503, correct error code, non-null trace ID |
 | Prometheus | Route/status metric present for the investigation window |
 | Loki | Application error log with matching path, status, and trace ID |
@@ -245,5 +245,7 @@ as implemented capabilities.
 
 - [Application Observability](application-observability.md)
 - [Local Stack Validation](local-stack-validation.md)
-- [Grafana trace-to-logs configuration](https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/configure-trace-to-logs/)
+- [Grafana trace-to-logs configuration][grafana-trace-to-logs]
 - [Grafana Loki LogQL queries](https://grafana.com/docs/loki/latest/query/log_queries/)
+
+[grafana-trace-to-logs]: https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/configure-trace-to-logs/

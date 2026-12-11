@@ -179,7 +179,7 @@ trace para restringir os resultados.
 Execute um dos cenários utilizando a mesma sequência de métricas, logs e traces:
 
 | Requisição | Status HTTP esperado | Log esperado da aplicação |
-|---|---|---|
+| --- | --- | --- |
 | `/api/v1/scenarios/dependency?outcome=failure` | 502 | `dependency_failure` |
 | `/api/v1/scenarios/dependency?outcome=timeout` | 504 | `dependency_timeout` |
 
@@ -194,7 +194,7 @@ Registre os itens a seguir em uma issue sanitizada, um relatório de teste ou um
 conjunto de evidências revisadas **somente após observá-los na plataforma em execução**:
 
 | Evidência | Critério de aceitação |
-|---|---|
+| --- | --- |
 | Resposta HTTP | 503 esperado, código de erro correto, ID de trace não nulo |
 | Prometheus | Métrica por rota e status presente na janela de investigação |
 | Loki | Log de erro da aplicação com caminho, status e ID de trace correspondentes |
@@ -249,5 +249,7 @@ descritos como funcionalidades implementadas.
 
 - [Observabilidade da aplicação](application-observability.pt-BR.md)
 - [Validação da stack local](local-stack-validation.pt-BR.md)
-- [Configuração da navegação de traces para logs no Grafana](https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/configure-trace-to-logs/)
+- [Configuração da navegação de traces para logs no Grafana][grafana-trace-to-logs]
 - [Consultas LogQL do Grafana Loki](https://grafana.com/docs/loki/latest/query/log_queries/)
+
+[grafana-trace-to-logs]: https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/configure-trace-to-logs/

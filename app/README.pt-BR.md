@@ -2,7 +2,9 @@
 
 **Idioma:** [English (US)](README.md) | **Português (Brasil)**
 
-Carga de trabalho FastAPI instrumentada, utilizada pelo [Hybrid Observability Platform](../README.pt-BR.md) para gerar requisições normais, latência, erros, falhas de dependências, métricas e traces do OpenTelemetry e logs estruturados em JSON.
+Carga de trabalho FastAPI instrumentada, utilizada pelo [Hybrid Observability Platform](../README.pt-BR.md) para gerar
+requisições normais, latência, erros, falhas de dependências, métricas e traces do OpenTelemetry e logs estruturados em
+JSON.
 
 ## Requisitos
 
@@ -70,7 +72,7 @@ A API estará disponível nos seguintes endereços:
 ## Endpoints
 
 | Método | Endpoint | Finalidade | Status esperado |
-|:---:|---|---|:---:|
+| :---: | --- | --- | :---: |
 | `GET` | `/health/live` | Confirma que o processo da aplicação está em execução | `200` |
 | `GET` | `/health/ready` | Confirma que a aplicação está pronta para receber requisições | `200` |
 | `GET` | `/api/v1/items/{item_id}` | Retorna um item de referência determinístico | `200` |
@@ -93,16 +95,18 @@ curl "http://127.0.0.1:8000/api/v1/scenarios/dependency?outcome=failure"
 curl "http://127.0.0.1:8000/api/v1/scenarios/dependency?outcome=timeout"
 ```
 
-Os endpoints de cenários produzem intencionalmente condições observáveis de sucesso, latência, erros de validação do cliente, erros de serviço, falhas de dependências e timeouts.
+Os endpoints de cenários produzem intencionalmente condições observáveis de sucesso, latência, erros de validação do
+cliente, erros de serviço, falhas de dependências e timeouts.
 
 ## Sinais de telemetria
 
 ### Métricas
 
-A instrumentação do FastAPI pelo OpenTelemetry produz métricas HTTP padrão do servidor. A aplicação também cria métricas controladas de baixa cardinalidade para seus cenários de demonstração.
+A instrumentação do FastAPI pelo OpenTelemetry produz métricas HTTP padrão do servidor. A aplicação também cria métricas
+controladas de baixa cardinalidade para seus cenários de demonstração.
 
 | Métrica | Tipo | Unidade | Finalidade |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `app.scenario.requests` | Contador | `{request}` | Contabiliza cenários controlados por tipo e resultado |
 | `app.scenario.duration` | Histograma | `ms` | Registra a duração do cenário de latência controlada |
 | `app.dependency.requests` | Contador | `{request}` | Contabiliza chamadas simuladas a dependências por resultado |
@@ -111,12 +115,13 @@ A instrumentação do FastAPI pelo OpenTelemetry produz métricas HTTP padrão d
 Os atributos controlados das métricas incluem:
 
 | Atributo | Valores |
-|---|---|
+| --- | --- |
 | `scenario.type` | `latency`, `error` |
 | `scenario.outcome` | `success`, `rejected`, `failure` |
 | `dependency.outcome` | `success`, `failure`, `timeout` |
 
-Os valores dos atributos são intencionalmente limitados. Identificadores de requisições, URLs arbitrárias, mensagens de exceção e outros valores sem um conjunto limitado de possibilidades não são utilizados como atributos de métricas.
+Os valores dos atributos são intencionalmente limitados. Identificadores de requisições, URLs arbitrárias, mensagens de
+exceção e outros valores sem um conjunto limitado de possibilidades não são utilizados como atributos de métricas.
 
 ### Logs
 
@@ -131,15 +136,21 @@ Os logs da aplicação e do Uvicorn são escritos em JSON estruturado na saída 
 - ID de trace, quando há um trace ativo;
 - ID de span, quando há um span ativo.
 
-A aplicação não envia logs diretamente ao Loki. Na implantação atual com Compose, o driver de logs Fluentd do Docker encaminha a saída padrão da aplicação ao receptor Fluent Forward do Collector. O Collector acrescenta atributos de recurso da aplicação e exporta os logs ao Loki via OTLP/HTTP. A execução isolada sem esse pipeline de logs não entrega automaticamente os logs da saída padrão ao Loki.
+A aplicação não envia logs diretamente ao Loki. Na implantação atual com Compose, o driver de logs Fluentd do Docker
+encaminha a saída padrão da aplicação ao receptor Fluent Forward do Collector. O Collector acrescenta atributos de
+recurso da aplicação e exporta os logs ao Loki via OTLP/HTTP. A execução isolada sem esse pipeline de logs não entrega
+automaticamente os logs da saída padrão ao Loki.
 
 ### Traces
 
-As requisições do FastAPI são instrumentadas automaticamente. Os cenários controlados de latência e dependências também criam spans explícitos com atributos específicos de cada cenário.
+As requisições do FastAPI são instrumentadas automaticamente. Os cenários controlados de latência e dependências também
+criam spans explícitos com atributos específicos de cada cenário.
 
-Os traces são exportados via OTLP gRPC. Os endpoints de verificação de saúde são excluídos da instrumentação para evitar ruído operacional repetitivo.
+Os traces são exportados via OTLP gRPC. Os endpoints de verificação de saúde são excluídos da instrumentação para evitar
+ruído operacional repetitivo.
 
-As métricas e os traces compartilham a mesma identidade de recurso do OpenTelemetry, incluindo nome do serviço, versão, namespace, ID da instância e ambiente de implantação.
+As métricas e os traces compartilham a mesma identidade de recurso do OpenTelemetry, incluindo nome do serviço, versão,
+namespace, ID da instância e ambiente de implantação.
 
 ## Verificações de qualidade
 
@@ -175,7 +186,8 @@ Aplique a formatação automática quando necessário:
 ruff format src tests
 ```
 
-A configuração dos testes habilita a cobertura de ramificações (branch coverage) e exige cobertura global reportada de pelo menos 85%. Os testes de métricas utilizam um leitor OpenTelemetry em memória e não exigem um Collector em execução.
+A configuração dos testes habilita a cobertura de ramificações (branch coverage) e exige cobertura global reportada de
+pelo menos 85%. Os testes de métricas utilizam um leitor OpenTelemetry em memória e não exigem um Collector em execução.
 
 ## Execução em contêiner
 
@@ -185,7 +197,8 @@ Construa a imagem do contêiner a partir do diretório `app`:
 docker build --tag hybrid-observability-api:local .
 ```
 
-Execute o contêiner sem exportação de telemetria. A porta publicada fica restrita ao loopback do host para testes locais:
+Execute o contêiner sem exportação de telemetria. A porta publicada fica restrita ao loopback do host para testes
+locais:
 
 ```bash
 docker run --rm \
@@ -211,14 +224,17 @@ Verifique o contêiner em execução:
 curl http://127.0.0.1:8000/health/live
 ```
 
-A imagem utiliza uma construção em múltiplas etapas (multi-stage build), instala a aplicação empacotada em um ambiente virtual dedicado, é executada com o usuário sem privilégios `appuser` e inclui uma verificação de saúde para `/health/live`.
+A imagem utiliza uma construção em múltiplas etapas (multi-stage build), instala a aplicação empacotada em um ambiente
+virtual dedicado, é executada com o usuário sem privilégios `appuser` e inclui uma verificação de saúde para
+`/health/live`.
 
 ## Configuração
 
-A configuração é carregada a partir de variáveis de ambiente. Também pode ser utilizado um arquivo `.env` local, que não deve ser versionado quando contiver valores específicos do ambiente ou informações sensíveis.
+A configuração é carregada a partir de variáveis de ambiente. Também pode ser utilizado um arquivo `.env` local, que não
+deve ser versionado quando contiver valores específicos do ambiente ou informações sensíveis.
 
 | Variável | Valor padrão | Descrição |
-|---|---|---|
+| --- | --- | --- |
 | `OTEL_SERVICE_NAME` | `hybrid-observability-api` | Nome do serviço no OpenTelemetry |
 | `APP_SERVICE_VERSION` | `0.1.0` | Versão da aplicação e da API |
 | `APP_ENVIRONMENT` | `development` | Ambiente de implantação: `development`, `test`, `staging` ou `production` |
@@ -254,4 +270,5 @@ $env:OTEL_METRIC_EXPORT_INTERVAL = "10000"
 uvicorn hybrid_observability.main:app --host 127.0.0.1 --port 8000
 ```
 
-O Docker Compose configura o endpoint do Collector como `http://otel-collector:4317` e define o intervalo de exportação de métricas como 5000 milissegundos para demonstrações locais.
+O Docker Compose configura o endpoint do Collector como `http://otel-collector:4317` e define o intervalo de exportação
+de métricas como 5000 milissegundos para demonstrações locais.

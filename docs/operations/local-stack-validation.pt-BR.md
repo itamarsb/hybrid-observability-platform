@@ -85,7 +85,8 @@ As verificações são executadas em uma ordem fixa e interrompidas na primeira 
     correspondente no Tempo com esse ID de trace exato.
 
 O décimo sexto item é **uma verificação composta de correlação**. As 15
-primeiras verificações e a verificação composta totalizam 16 verificações. As métricas do Prometheus são agregadas por rota;
+primeiras verificações e a verificação composta totalizam 16 verificações. As métricas do Prometheus são agregadas por
+rota;
 a correlação por requisição é estabelecida pela resposta, pelo Loki e pelo Tempo.
 O novo parser de correlação é coberto por testes unitários offline. Uma execução
 local de integração bem-sucedida, com 16/16 verificações aprovadas em 2026-11-20,
@@ -120,7 +121,7 @@ e não deve ser apresentada como comprovação da verificação de correlação 
 Após uma execução bem-sucedida, as principais interfaces locais são:
 
 | Componente | URL |
-|---|---|
+| --- | --- |
 | Documentação da API da aplicação | <http://127.0.0.1:8000/docs> |
 | Grafana | <http://127.0.0.1:3000> |
 | Prometheus | <http://127.0.0.1:9090> |
@@ -186,4 +187,3 @@ identifique o processo que utiliza uma porta com:
 ```powershell
 Get-NetTCPConnection -LocalPort <port-number>
 ```
-

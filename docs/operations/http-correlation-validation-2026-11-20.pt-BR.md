@@ -26,7 +26,7 @@ Após o pull, a árvore de trabalho do Git foi indicada como atualizada.
 ## Resultados observados
 
 | Verificação | Resultado observado |
-|---|---|
+| --- | --- |
 | Testes isolados de correlação | 11 testes executados; `OK` |
 | Configuração do Compose | PASS |
 | Inicialização da stack | PASS |
@@ -74,7 +74,6 @@ no nível da rota, e não um exemplar de métrica vinculado individualmente a um
   anterior de 15 verificações; ela não deve ser reclassificada como evidência
   desta execução de 16 verificações.
 - Logs de execução, payloads de traces e volumes dos back-ends não são versionados.
-
 
 ## Inspeção manual no Grafana — 2026-11-21
 

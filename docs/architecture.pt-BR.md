@@ -17,7 +17,7 @@ modos de falha explícitos em vez de escala de produção ou disponibilidade con
 ## Componentes implementados
 
 | Componente | Responsabilidade |
-|---|---|
+| --- | --- |
 | Serviço FastAPI | Disponibiliza endpoints determinísticos e cenários controlados de HTTP 503, 502, 504 e latência |
 | OpenTelemetry SDK | Produz métricas e traces da aplicação e fornece o contexto de trace para logs estruturados |
 | OpenTelemetry Collector | Recebe métricas e traces via OTLP e logs da aplicação via Fluent Forward, aplica os processadores configurados e encaminha cada sinal |

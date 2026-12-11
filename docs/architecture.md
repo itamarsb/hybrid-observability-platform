@@ -17,7 +17,7 @@ scale or continuous availability.
 ## Implemented components
 
 | Component | Responsibility |
-|---|---|
+| --- | --- |
 | FastAPI service | Provides deterministic endpoints and controlled HTTP 503, 502, 504, and latency scenarios |
 | OpenTelemetry SDK | Produces application metrics and traces and supplies trace context for structured logs |
 | OpenTelemetry Collector | Receives OTLP metrics/traces and Fluent Forward application logs, applies configured processors, and routes each signal |
@@ -87,7 +87,8 @@ nested-span investigation.
 
 The current dashboards do not require a metric exemplar to begin this process:
 metrics identify the route-level symptom, while the response trace ID and
-structured logs identify the individual request. The runbook provides the manual investigation path. The new validator check
+structured logs identify the individual request. The runbook provides the manual investigation path. The new validator
+check
 also requires the same trace ID in the HTTP response, the structured Loki
 error log, and a matching Tempo server span. Prometheus metrics remain
 route-level evidence rather than a per-request join. A successful local

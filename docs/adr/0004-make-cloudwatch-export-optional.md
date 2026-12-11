@@ -7,13 +7,16 @@
 
 ## Context
 
-CloudWatch and X-Ray integration demonstrates a useful hybrid scenario, but permanent export would add cost, credentials, provider dependency, and duplicated storage to the normal development workflow.
+CloudWatch and X-Ray integration demonstrates a useful hybrid scenario, but permanent export would add cost,
+credentials, provider dependency, and duplicated storage to the normal development workflow.
 
 ## Decision
 
-Local mode is the default and requires no AWS credentials. Hybrid mode is enabled explicitly and adds selected CloudWatch and X-Ray exporters while the local pipeline remains active.
+Local mode is the default and requires no AWS credentials. Hybrid mode is enabled explicitly and adds selected
+CloudWatch and X-Ray exporters while the local pipeline remains active.
 
-Enabling hybrid mode must not require application source changes. Terraform owns AWS resources, retention, tags, and teardown. Export is bounded by sampling, filtering, cardinality controls, and short test windows.
+Enabling hybrid mode must not require application source changes. Terraform owns AWS resources, retention, tags, and
+teardown. Export is bounded by sampling, filtering, cardinality controls, and short test windows.
 
 The presence of AWS credentials must never enable export automatically.
 
@@ -26,13 +29,13 @@ exporter-failure, or resource-cleanup test result is claimed here.
 
 ## Consequences
 
-**Benefits**
+### Benefits
 
 - routine development remains free of cloud dependencies and ingestion charges;
 - the same instrumentation supports local and AWS destinations;
 - AWS integration remains real, reproducible, and removable.
 
-**Trade-offs**
+### Trade-offs
 
 - two operating modes require separate validation;
 - telemetry may be duplicated during hybrid runs;

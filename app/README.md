@@ -2,7 +2,8 @@
 
 **Language:** **English (US)** | [Português (Brasil)](README.pt-BR.md)
 
-Instrumented FastAPI workload used by the [Hybrid Observability Platform](../README.md) to generate normal requests, latency, errors, dependency failures, OpenTelemetry metrics and traces, and structured JSON logs.
+Instrumented FastAPI workload used by the [Hybrid Observability Platform](../README.md) to generate normal requests,
+latency, errors, dependency failures, OpenTelemetry metrics and traces, and structured JSON logs.
 
 ## Requirements
 
@@ -70,7 +71,7 @@ The API will be available at:
 ## Endpoints
 
 | Method | Endpoint | Purpose | Expected status |
-|:---:|---|---|:---:|
+| :---: | --- | --- | :---: |
 | `GET` | `/health/live` | Confirms that the application process is running | `200` |
 | `GET` | `/health/ready` | Confirms that the application is ready to receive requests | `200` |
 | `GET` | `/api/v1/items/{item_id}` | Returns a deterministic reference item | `200` |
@@ -93,16 +94,18 @@ curl "http://127.0.0.1:8000/api/v1/scenarios/dependency?outcome=failure"
 curl "http://127.0.0.1:8000/api/v1/scenarios/dependency?outcome=timeout"
 ```
 
-The scenario endpoints intentionally produce observable success, latency, client validation errors, service errors, dependency failures, and timeouts.
+The scenario endpoints intentionally produce observable success, latency, client validation errors, service errors,
+dependency failures, and timeouts.
 
 ## Telemetry signals
 
 ### Metrics
 
-The OpenTelemetry FastAPI instrumentation produces standard HTTP server metrics. The application also creates controlled, low-cardinality metrics for its demonstration scenarios.
+The OpenTelemetry FastAPI instrumentation produces standard HTTP server metrics. The application also creates
+controlled, low-cardinality metrics for its demonstration scenarios.
 
 | Metric | Type | Unit | Purpose |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `app.scenario.requests` | Counter | `{request}` | Counts controlled scenarios by type and outcome |
 | `app.scenario.duration` | Histogram | `ms` | Records controlled latency scenario duration |
 | `app.dependency.requests` | Counter | `{request}` | Counts simulated dependency calls by outcome |
@@ -111,12 +114,13 @@ The OpenTelemetry FastAPI instrumentation produces standard HTTP server metrics.
 Controlled metric attributes include:
 
 | Attribute | Values |
-|---|---|
+| --- | --- |
 | `scenario.type` | `latency`, `error` |
 | `scenario.outcome` | `success`, `rejected`, `failure` |
 | `dependency.outcome` | `success`, `failure`, `timeout` |
 
-Attribute values are bounded deliberately. Request identifiers, arbitrary URLs, exception messages, and other unbounded values are not used as metric attributes.
+Attribute values are bounded deliberately. Request identifiers, arbitrary URLs, exception messages, and other unbounded
+values are not used as metric attributes.
 
 ### Logs
 
@@ -131,15 +135,21 @@ Application and Uvicorn logs are written as structured JSON to standard output. 
 - trace ID, when an active trace is available;
 - span ID, when an active span is available.
 
-The application does not send logs directly to Loki. In the current Compose deployment, the Docker Fluentd logging driver forwards application stdout to the Collector's Fluent Forward receiver. The Collector adds application resource attributes and exports the logs to Loki over OTLP/HTTP. Standalone execution without that logging pipeline does not automatically deliver stdout logs to Loki.
+The application does not send logs directly to Loki. In the current Compose deployment, the Docker Fluentd logging
+driver forwards application stdout to the Collector's Fluent Forward receiver. The Collector adds application resource
+attributes and exports the logs to Loki over OTLP/HTTP. Standalone execution without that logging pipeline does not
+automatically deliver stdout logs to Loki.
 
 ### Traces
 
-FastAPI requests are instrumented automatically. Controlled latency and dependency scenarios also create explicit spans with scenario-specific attributes.
+FastAPI requests are instrumented automatically. Controlled latency and dependency scenarios also create explicit spans
+with scenario-specific attributes.
 
-Traces are exported through OTLP gRPC. Health-check endpoints are excluded from instrumentation to avoid producing repetitive operational noise.
+Traces are exported through OTLP gRPC. Health-check endpoints are excluded from instrumentation to avoid producing
+repetitive operational noise.
 
-Metrics and traces share the same OpenTelemetry resource identity, including service name, version, namespace, instance ID, and deployment environment.
+Metrics and traces share the same OpenTelemetry resource identity, including service name, version, namespace, instance
+ID, and deployment environment.
 
 ## Quality checks
 
@@ -175,7 +185,8 @@ Apply automatic formatting when necessary:
 ruff format src tests
 ```
 
-The test configuration enables branch coverage and requires an overall reported coverage of at least 85%. Metric tests use an in-memory OpenTelemetry reader and do not require a running Collector.
+The test configuration enables branch coverage and requires an overall reported coverage of at least 85%. Metric tests
+use an in-memory OpenTelemetry reader and do not require a running Collector.
 
 ## Container execution
 
@@ -211,14 +222,16 @@ Verify the running container:
 curl http://127.0.0.1:8000/health/live
 ```
 
-The image uses a multi-stage build, installs the packaged application into a dedicated virtual environment, runs as the unprivileged user `appuser`, and includes a health check for `/health/live`.
+The image uses a multi-stage build, installs the packaged application into a dedicated virtual environment, runs as the
+unprivileged user `appuser`, and includes a health check for `/health/live`.
 
 ## Configuration
 
-Configuration is loaded from environment variables. A local `.env` file may also be used and must not be committed when it contains environment-specific or sensitive values.
+Configuration is loaded from environment variables. A local `.env` file may also be used and must not be committed when
+it contains environment-specific or sensitive values.
 
 | Variable | Default | Description |
-|---|---|---|
+| --- | --- | --- |
 | `OTEL_SERVICE_NAME` | `hybrid-observability-api` | OpenTelemetry service name |
 | `APP_SERVICE_VERSION` | `0.1.0` | Application and API version |
 | `APP_ENVIRONMENT` | `development` | Deployment environment: `development`, `test`, `staging`, or `production` |
@@ -254,4 +267,5 @@ $env:OTEL_METRIC_EXPORT_INTERVAL = "10000"
 uvicorn hybrid_observability.main:app --host 127.0.0.1 --port 8000
 ```
 
-Docker Compose configures the Collector endpoint as `http://otel-collector:4317` and sets the metric export interval to 5000 milliseconds for local demonstrations.
+Docker Compose configures the Collector endpoint as `http://otel-collector:4317` and sets the metric export interval to
+5000 milliseconds for local demonstrations.

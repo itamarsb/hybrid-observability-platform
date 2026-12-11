@@ -2,7 +2,13 @@
 
 **Idioma:** [English (US)](README.md) | **Português (Brasil)**
 
-[![CI da aplicação](https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/app-ci.yml/badge.svg?branch=main)](https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/app-ci.yml)
+[![CI da aplicação][application-ci-badge]][application-ci-link]
+[![Lint Markdown][markdown-lint-badge]][markdown-lint-link]
+
+[application-ci-badge]: https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/app-ci.yml/badge.svg?branch=main
+[application-ci-link]: https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/app-ci.yml
+[markdown-lint-badge]: https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/markdown-lint.yml/badge.svg?branch=main
+[markdown-lint-link]: https://github.com/itamarsb/hybrid-observability-platform/actions/workflows/markdown-lint.yml
 
 Plataforma de observabilidade que prioriza a execução local e coleta métricas, logs e traces
 de um serviço FastAPI instrumentado com OpenTelemetry. Prometheus, Loki, Tempo e Grafana
@@ -44,7 +50,7 @@ O armazenamento local é o padrão. A futura exportação para a AWS deverá ser
 explicitamente e não substituirá os back-ends locais.
 
 | Sinal | Origem | Destino local atual | Destino planejado na AWS |
-|:---:|:---:|:---:|:---:|
+| :---: | :---: | :---: | :---: |
 | Métricas | FastAPI / Collector | Prometheus | CloudWatch Metrics |
 | Logs | FastAPI / contêineres | Loki | CloudWatch Logs |
 | Traces | FastAPI | Tempo | AWS X-Ray |
@@ -56,7 +62,7 @@ dos componentes e os fluxos de telemetria.
 ## Tecnologias utilizadas
 
 | Área | Tecnologia | Situação |
-|:---:|:---:|:---:|
+| :---: | :---: | :---: |
 | Carga de trabalho de referência | Python, FastAPI, Uvicorn | Implementado |
 | Instrumentação e coleta | OpenTelemetry SDK e Collector | Implementado |
 | Métricas | Prometheus | Implementado |
@@ -111,7 +117,7 @@ aprovados. O validador mantém a stack em execução e preserva todos os volumes
 Após a validação, acesse:
 
 | Interface | URL |
-|:---:|:---:|
+| :---: | :---: |
 | Documentação da API da aplicação | <http://127.0.0.1:8000/docs> |
 | Grafana | <http://127.0.0.1:3000> |
 | Prometheus | <http://127.0.0.1:9090> |
@@ -138,7 +144,8 @@ por requisição está implementada no validador local; seu primeiro ensaio de i
 bem-sucedido está documentado no
 [Registro de validação da correlação HTTP](docs/operations/http-correlation-validation-2026-11-20.pt-BR.md).
 
-Para executar a aplicação isoladamente, consultar os endpoints e executar os testes de desenvolvimento, consulte a [documentação da aplicação](app/README.pt-BR.md).
+Para executar a aplicação isoladamente, consultar os endpoints e executar os testes de desenvolvimento, consulte a
+[documentação da aplicação](app/README.pt-BR.md).
 
 ## Modos de operação
 
@@ -157,7 +164,8 @@ de toda a telemetria.
 
 ```text
 .
-├── .github/workflows/        # CI da aplicação
+├── .github/workflows/        # CI da aplicação e lint Markdown
+├── .markdownlint.yaml        # Política de formatação Markdown
 ├── app/                      # Serviço FastAPI instrumentado e testes
 ├── docs/
 │   ├── adr/                  # Registros de decisões arquiteturais
@@ -211,7 +219,8 @@ da aplicação ao Prometheus, dos logs ao Loki e dos traces ao Tempo.
 
 ![Validação bem-sucedida da stack local](docs/screenshots/validation/local-stack-validation-success.png)
 
-Um [registro separado de validação local da correlação HTTP](docs/operations/http-correlation-validation-2026-11-20.pt-BR.md)
+Um
+[registro separado de validação local da correlação HTTP](docs/operations/http-correlation-validation-2026-11-20.pt-BR.md)
 documenta uma execução bem-sucedida com 16/16 verificações aprovadas e 11 testes unitários
 aprovados em 20/11/2026 (2026-11-20). A captura de tela acima pertence a uma execução
 anterior e não deve ser interpretada como evidência da execução mais recente de 16 verificações.
@@ -227,7 +236,8 @@ correlacionados.
 
 ![Visão geral da aplicação sob carga controlada](docs/screenshots/grafana/application-overview-under-load.png)
 
-Consulte o [guia de observabilidade da aplicação](docs/operations/application-observability.pt-BR.md) para interpretar os indicadores e investigar erros.
+Consulte o [guia de observabilidade da aplicação](docs/operations/application-observability.pt-BR.md) para interpretar
+os indicadores e investigar erros.
 
 ## Controles operacionais e de segurança
 
@@ -235,7 +245,8 @@ Consulte o [guia de observabilidade da aplicação](docs/operations/application-
 - Segredos, credenciais, estado do Terraform e telemetria de execução nunca são versionados.
 - As interfaces de observabilidade escutam localmente, salvo quando um cenário documentado exige outra configuração.
 - A retenção inicial é de 48 horas para métricas e 24 horas para logs e traces.
-- A amostragem de traces, a filtragem de logs e a cardinalidade das métricas são validadas antes da exportação para a AWS.
+- A amostragem de traces, a filtragem de logs e a cardinalidade das métricas são validadas antes da exportação para a
+  AWS.
 - Recursos híbridos futuros deverão receber tags, ter duração limitada e ser removidos após a validação.
 - Capturas de tela e dados de exemplo não devem expor IDs de contas, credenciais, tokens ou dados pessoais.
 
@@ -284,8 +295,7 @@ Licenciado sob a [Apache License 2.0](LICENSE).
 
 ## 📈 Métricas do repositório
 
-<p align="center">
+[![Contador de visitantes][visitor-counter-image]][visitor-counter-link]
 
-<a href="https://info.flagcounter.com/2wro"><img src="https://s05.flagcounter.com/count/2wro/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_120/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Contador de visitantes" border="0"></a>
-
-</p>
+[visitor-counter-image]: https://s05.flagcounter.com/count/2wro/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_120/viewers_0/labels_1/pageviews_1/flags_0/percent_0/
+[visitor-counter-link]: https://info.flagcounter.com/2wro

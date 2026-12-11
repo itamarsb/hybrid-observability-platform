@@ -7,13 +7,17 @@
 
 ## Contexto
 
-A integração com CloudWatch e X-Ray demonstra um cenário híbrido útil, mas a exportação permanente acrescentaria custos, necessidade de credenciais, dependência do fornecedor e duplicação do armazenamento ao fluxo normal de desenvolvimento.
+A integração com CloudWatch e X-Ray demonstra um cenário híbrido útil, mas a exportação permanente acrescentaria custos,
+necessidade de credenciais, dependência do fornecedor e duplicação do armazenamento ao fluxo normal de desenvolvimento.
 
 ## Decisão
 
-O modo local é o padrão e não exige credenciais da AWS. O modo híbrido é habilitado explicitamente e acrescenta exporters selecionados para CloudWatch e X-Ray, enquanto o pipeline local permanece ativo.
+O modo local é o padrão e não exige credenciais da AWS. O modo híbrido é habilitado explicitamente e acrescenta
+exporters selecionados para CloudWatch e X-Ray, enquanto o pipeline local permanece ativo.
 
-A habilitação do modo híbrido não deve exigir alterações no código-fonte da aplicação. O Terraform é responsável pelo gerenciamento dos recursos da AWS, da retenção, das tags e da remoção dos recursos. A exportação é limitada por amostragem, filtragem, controles de cardinalidade e janelas curtas de teste.
+A habilitação do modo híbrido não deve exigir alterações no código-fonte da aplicação. O Terraform é responsável pelo
+gerenciamento dos recursos da AWS, da retenção, das tags e da remoção dos recursos. A exportação é limitada por
+amostragem, filtragem, controles de cardinalidade e janelas curtas de teste.
 
 A presença de credenciais da AWS nunca deve habilitar a exportação automaticamente.
 
@@ -27,13 +31,13 @@ exporters ou limpeza de recursos.
 
 ## Consequências
 
-**Benefícios**
+### Benefícios
 
 - o desenvolvimento de rotina permanece livre de dependências da nuvem e de cobranças por ingestão;
 - a mesma instrumentação atende aos destinos locais e da AWS;
 - a integração com a AWS permanece real, reproduzível e passível de remoção.
 
-**Contrapartidas**
+### Contrapartidas
 
 - os dois modos de operação exigem validações separadas;
 - a telemetria pode ser duplicada durante as execuções híbridas;

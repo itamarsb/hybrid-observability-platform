@@ -35,7 +35,7 @@ Dashboards > Hybrid Observability Platform > Application Overview
 ## Dashboard panels
 
 | Panel | Meaning |
-|---|---|
+| --- | --- |
 | Request Rate | HTTP requests per second for the selected routes |
 | Error Rate | Percentage of requests returning an HTTP 5xx status |
 | Latency P95 | Duration below which 95% of HTTP requests completed |
@@ -106,4 +106,3 @@ The reviewed dashboard evidence is stored at:
 ```text
 docs/screenshots/grafana/application-overview-under-load.png
 ```
-

@@ -7,13 +7,17 @@
 
 ## Context
 
-The application must emit metrics, logs, and traces to local backends and, when explicitly enabled, selected AWS services. Direct integration with every destination would couple application code to storage vendors and duplicate processing rules.
+The application must emit metrics, logs, and traces to local backends and, when explicitly enabled, selected AWS
+services. Direct integration with every destination would couple application code to storage vendors and duplicate
+processing rules.
 
 ## Decision
 
-Use the OpenTelemetry Collector as the telemetry gateway. Applications send OTLP data to the Collector; the Collector applies batching, memory protection, filtering, enrichment, and sampling before exporting each signal.
+Use the OpenTelemetry Collector as the telemetry gateway. Applications send OTLP data to the Collector; the Collector
+applies batching, memory protection, filtering, enrichment, and sampling before exporting each signal.
 
-Application instrumentation remains independent of Prometheus, Loki, Tempo, CloudWatch, and X-Ray. Local and hybrid exporter sets use separate, validated configuration.
+Application instrumentation remains independent of Prometheus, Loki, Tempo, CloudWatch, and X-Ray. Local and hybrid
+exporter sets use separate, validated configuration.
 
 ## Implementation status
 
@@ -27,14 +31,14 @@ requirements, not a report that they have all passed.
 
 ## Consequences
 
-**Benefits**
+### Benefits
 
 - one processing layer for all signals;
 - backend changes do not require application rewrites;
 - export failures can be isolated from the application;
 - filtering and sampling are enforced centrally.
 
-**Trade-offs**
+### Trade-offs
 
 - the Collector becomes another component to configure and monitor;
 - invalid pipelines can drop or duplicate telemetry;

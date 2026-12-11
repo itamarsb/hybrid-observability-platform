@@ -7,13 +7,16 @@
 
 ## Context
 
-The initial release is a single-node development environment intended for repeatable demonstrations and short investigations. It does not require horizontal scaling, multi-tenancy, or long-term storage.
+The initial release is a single-node development environment intended for repeatable demonstrations and short
+investigations. It does not require horizontal scaling, multi-tenancy, or long-term storage.
 
 ## Decision
 
-Use Prometheus for metrics, Loki for logs, Tempo for traces, and Grafana for visualization and correlation. Run the stack locally with Docker Compose and pinned image versions.
+Use Prometheus for metrics, Loki for logs, Tempo for traces, and Grafana for visualization and correlation. Run the
+stack locally with Docker Compose and pinned image versions.
 
-Prometheus is preferred over Mimir for the initial metrics backend because the expected workload fits a single instance and does not justify Mimir's additional services and operational cost.
+Prometheus is preferred over Mimir for the initial metrics backend because the expected workload fits a single instance
+and does not justify Mimir's additional services and operational cost.
 
 ## Implementation status
 
@@ -27,14 +30,14 @@ See the [HTTP Correlation Validation Record](../operations/http-correlation-vali
 
 ## Consequences
 
-**Benefits**
+### Benefits
 
 - widely used query languages and operational workflows;
 - low setup cost for a single-node lab;
 - clear separation between collection, storage, and visualization;
 - a practical path to exemplars and cross-signal navigation.
 
-**Trade-offs**
+### Trade-offs
 
 - no high availability or horizontal scalability;
 - local volumes are disposable and not a backup;
@@ -49,4 +52,5 @@ See the [HTTP Correlation Validation Record](../operations/http-correlation-vali
 
 ## Revisit when
 
-Consider Mimir or another scalable backend only if measured requirements include multi-tenancy, high availability, long retention, or ingestion beyond a single Prometheus instance.
+Consider Mimir or another scalable backend only if measured requirements include multi-tenancy, high availability, long
+retention, or ingestion beyond a single Prometheus instance.

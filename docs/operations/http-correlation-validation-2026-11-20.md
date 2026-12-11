@@ -25,7 +25,7 @@ The Git working tree was reported as up to date after the pull.
 ## Observed results
 
 | Check | Observed result |
-|---|---|
+| --- | --- |
 | Isolated correlation tests | 11 tests executed; `OK` |
 | Compose configuration | PASS |
 | Stack startup | PASS |
@@ -70,7 +70,6 @@ not an individually trace-linked metric exemplar.
 - The existing validation screenshot in the repository may depict the older
   15-check workflow; it must not be relabeled as evidence of this 16-check run.
 - Runtime logs, trace payloads, and backend volumes are not committed.
-
 
 ## Manual Grafana inspection — 2026-11-21
 
