@@ -17,10 +17,11 @@ macOS e GitHub Actions. Utiliza apenas a biblioteca padrão do Python e a CLI do
 - Python 3.12 ou posterior;
 - Docker Engine ou Docker Desktop com Docker Compose v2;
 - daemon do Docker em execução;
-- portas locais `3000`, `3100`, `3200`, `4317`, `4318`, `8000`, `8888`, `8889` e
-  `9090` disponíveis;
+- portas TCP de loopback do host `3000`, `3100`, `3200`, `4317`, `4318`, `8000`,
+  `8888`, `8889`, `9090`, `13133` e `24224` disponíveis, além da porta UDP `24224`;
 - permissão para construir imagens e iniciar contêineres.
 
+O validador é executado independentemente da restrição de versão do Python do pacote da aplicação.
 Execute todos os comandos a partir da raiz do repositório.
 
 ## Executar a validação
@@ -67,20 +68,24 @@ As verificações são executadas em uma ordem fixa e interrompidas na primeira 
 2. construir e iniciar a stack local com Docker Compose;
 3. confirmar que os seis serviços do Compose estão em execução e saudáveis;
 4. consultar o endpoint de saúde do OpenTelemetry Collector;
-5. consultar os endpoints de saúde do Prometheus, Loki, Tempo e Grafana;
-6. consultar os endpoints de liveness e readiness da aplicação;
-7. confirmar que os alvos de coleta do Prometheus estão disponíveis;
-8. gerar requisições determinísticas da aplicação, de latência e de erro controlado;
-9. confirmar que as métricas personalizadas da aplicação chegaram ao Prometheus;
-10. confirmar que os logs estruturados da aplicação chegaram ao Loki;
-11. confirmar que os traces da aplicação chegaram ao Tempo;
-12. emitir outra requisição HTTP 503 controlada e exigir seu `trace_id` na resposta JSON;
-13. confirmar que a métrica por rota e status existe no Prometheus, que o log
-    estruturado de erro com o mesmo ID de trace existe no Loki e que um span HTTP
-    de servidor correspondente existe no Tempo sob esse ID de trace exato.
+5. consultar o endpoint de saúde do Prometheus;
+6. consultar o endpoint de prontidão do Loki;
+7. consultar o endpoint de prontidão do Tempo;
+8. consultar o endpoint de saúde do Grafana;
+9. consultar o endpoint de liveness da aplicação;
+10. consultar o endpoint de readiness da aplicação;
+11. confirmar que os alvos de coleta do Prometheus estão disponíveis;
+12. gerar requisições determinísticas da aplicação, de latência e de erro controlado;
+13. confirmar que as métricas personalizadas da aplicação chegaram ao Prometheus;
+14. confirmar que os logs estruturados da aplicação chegaram ao Loki;
+15. confirmar que os traces da aplicação chegaram ao Tempo;
+16. emitir outra requisição HTTP 503 controlada, exigir seu `trace_id` na
+    resposta JSON, confirmar a métrica por rota e status no Prometheus e
+    verificar um log estruturado de erro no Loki e um span HTTP de servidor
+    correspondente no Tempo com esse ID de trace exato.
 
-As três últimas operações formam **uma verificação adicional do validador**,
-totalizando 16 verificações. As métricas do Prometheus são agregadas por rota;
+O décimo sexto item é **uma verificação composta de correlação**. As 15
+primeiras verificações e a verificação composta totalizam 16 verificações. As métricas do Prometheus são agregadas por rota;
 a correlação por requisição é estabelecida pela resposta, pelo Loki e pelo Tempo.
 O novo parser de correlação é coberto por testes unitários offline. Uma execução
 local de integração bem-sucedida, com 16/16 verificações aprovadas em 2026-11-20,

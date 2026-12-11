@@ -15,6 +15,16 @@ Utilizar o OpenTelemetry Collector como gateway de telemetria. As aplicações e
 
 A instrumentação da aplicação permanece independente de Prometheus, Loki, Tempo, CloudWatch e X-Ray. Os conjuntos de exporters dos modos local e híbrido utilizam configurações separadas e validadas.
 
+## Estado de implementação
+
+Esta decisão aceita descreve a arquitetura-alvo. A configuração local atual do
+Collector implementa limitação de memória, processamento em lotes e enriquecimento
+de recursos dos logs da aplicação. A amostragem de traces é configurada na aplicação
+(100% no Compose local). Amostragem centralizada, filtragem de atributos sensíveis,
+controles adicionais de resiliência dos exporters e a configuração híbrida de
+exporters permanecem planejados ou exigem validação separada. Os critérios abaixo
+são requisitos de aceitação, não um relatório de aprovação de todos eles.
+
 ## Consequências
 
 **Benefícios**

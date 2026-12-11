@@ -17,6 +17,14 @@ A habilitação do modo híbrido não deve exigir alterações no código-fonte 
 
 A presença de credenciais da AWS nunca deve habilitar a exportação automaticamente.
 
+## Estado de implementação
+
+Somente o modo local está implementado. O repositório atualmente não contém
+infraestrutura AWS em Terraform nem exporters AWS habilitados. O design híbrido
+aceito e seus critérios de validação abaixo permanecem planejados; não se
+declara aqui nenhum resultado de testes de integração AWS, custos, falhas de
+exporters ou limpeza de recursos.
+
 ## Consequências
 
 **Benefícios**

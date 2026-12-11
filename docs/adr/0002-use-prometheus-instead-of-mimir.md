@@ -15,6 +15,16 @@ Use Prometheus for metrics, Loki for logs, Tempo for traces, and Grafana for vis
 
 Prometheus is preferred over Mimir for the initial metrics backend because the expected workload fits a single instance and does not justify Mimir's additional services and operational cost.
 
+## Implementation status
+
+The local stack and provisioned data sources are implemented. The documented
+2026-11-20 integration run verifies route-level metrics and same-request
+correlation between the response, Loki logs, and a Tempo trace. Prometheus
+metric exemplars are not required or validated by that check. Grafana
+click-through and reverse navigation, as well as restart persistence, require
+separate evidence. The validation criteria below describe intended acceptance.
+See the [HTTP Correlation Validation Record](../operations/http-correlation-validation-2026-11-20.md).
+
 ## Consequences
 
 **Benefits**

@@ -45,7 +45,7 @@ Dashboards > Hybrid Observability Platform > Application Overview
 | Latency Percentiles | Percentis P50, P95 e P99 da duração das requisições HTTP ao longo do tempo |
 | Controlled Scenarios | Taxa de cenários intencionais de latência e erro, por resultado |
 | Scenario and Dependency P95 | Duração P95 dos cenários controlados e das dependências simuladas |
-| Application Logs | Logs estruturados recentes com correlação de traces |
+| Application Logs — Expand a Row to Open its Trace | Logs estruturados recentes com correlação de traces |
 
 A variável `Route` filtra os painéis de requisições HTTP e latência. Selecione
 `All` para visualizar o serviço como um todo ou selecione rotas individuais
@@ -70,7 +70,7 @@ uma falha inesperada da plataforma.
 1. Ajuste o intervalo de tempo para incluir o evento.
 2. Identifique a rota afetada e o status HTTP em `Requests by Route and Status`.
 3. Examine a alteração correspondente em `Error Rate`, `Latency P95` e `Latency P99`.
-4. Localize um registro relacionado em `Application Logs`.
+4. Localize um registro relacionado em `Application Logs — Expand a Row to Open its Trace`.
 5. Expanda o registro de log e selecione o link `TraceID`.
 6. Inspecione o trace e sua hierarquia de spans no Tempo.
 7. Utilize `Logs for this trace` para retornar aos registros relacionados no Loki.
@@ -88,7 +88,10 @@ cobertura de testes unitários isolados e uma execução de integração local b
 documentada, com 16/16 verificações aprovadas em 2026-11-20 (consulte o
 [Registro de validação da correlação HTTP](http-correlation-validation-2026-11-20.pt-BR.md)).
 O Prometheus fornece métricas HTTP no nível da rota; diferentemente dos logs e
-traces, essas métricas agregadas não são associadas pelo ID de trace.
+traces, essas métricas agregadas não são associadas pelo ID de trace. A consulta
+direta pelo ID de trace foi documentada separadamente em 2026-11-21. A navegação
+pelo campo derivado do Grafana e pelo link reverso são etapas configuradas da
+investigação, não resultados comprovados pela verificação automatizada dos back-ends.
 
 ## Comportamento na ausência de dados
 
@@ -98,8 +101,8 @@ requisições isoladas, os painéis de taxa podem mostrar zero e os painéis de
 percentis podem não apresentar dados. Gere tráfego sustentado e selecione um
 intervalo de tempo que o contenha antes de diagnosticar o próprio dashboard.
 
-As futuras cargas de trabalho versionadas do k6 no repositório fornecerão tráfego
-reproduzível para demonstrações do dashboard e investigações de falhas.
+Cargas de trabalho versionadas do k6 estão planejadas, mas ainda não existem no repositório.
+Utilize os cenários controlados da aplicação e o validador local nas demonstrações atuais.
 
 ## Evidências
 

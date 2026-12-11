@@ -73,9 +73,13 @@ dos componentes e os fluxos de telemetria.
 
 ### Pré-requisitos
 
-- Python 3.12 ou posterior;
+- Python 3.12 ou posterior para o validador independente (Python 3.12 ou 3.13
+  para desenvolvimento nativo da aplicação, conforme `app/pyproject.toml`);
 - Docker Engine ou Docker Desktop com Docker Compose v2;
 - Git.
+
+A lista completa das portas necessárias no host consta no guia de
+[Validação da stack local](docs/operations/local-stack-validation.pt-BR.md).
 
 Clone o repositório e acesse seu diretório:
 

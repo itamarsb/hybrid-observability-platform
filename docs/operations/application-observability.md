@@ -44,7 +44,7 @@ Dashboards > Hybrid Observability Platform > Application Overview
 | Latency Percentiles | P50, P95, and P99 HTTP duration over time |
 | Controlled Scenarios | Rate of intentional latency and error scenarios by outcome |
 | Scenario and Dependency P95 | P95 duration of controlled scenarios and simulated dependencies |
-| Application Logs | Recent structured logs with trace correlation |
+| Application Logs — Expand a Row to Open its Trace | Recent structured logs with trace correlation |
 
 The `Route` variable filters the HTTP request and latency panels. Select `All` for a
 service-wide view or select individual routes for focused analysis.
@@ -68,7 +68,7 @@ the injected condition; it does not by itself indicate an unexpected platform fa
 1. Set the time range to include the event.
 2. Identify the affected route and HTTP status in `Requests by Route and Status`.
 3. Review the corresponding change in `Error Rate`, `Latency P95`, and `Latency P99`.
-4. Locate a related entry in `Application Logs`.
+4. Locate a related entry in `Application Logs — Expand a Row to Open its Trace`.
 5. Expand the log entry and select its `TraceID` link.
 6. Inspect the trace and its span hierarchy in Tempo.
 7. Use `Logs for this trace` to return to the related Loki entries.
@@ -84,7 +84,10 @@ returned by the API. This check has isolated unit-test coverage and a documented
 successful local 16/16 integration run on 2026-11-20 (see the
 [HTTP Correlation Validation Record](http-correlation-validation-2026-11-20.md)).
 Prometheus supplies route-level HTTP metrics; unlike logs and traces, these
-aggregate metrics are not joined by trace ID.
+aggregate metrics are not joined by trace ID. The direct Trace ID query was
+documented separately on 2026-11-21. The Grafana derived-field click-through
+and reverse link are configured investigation steps, not established results
+of the automated backend check.
 
 ## No-data behavior
 
@@ -93,8 +96,8 @@ interval. With only isolated requests, rate panels can show zero and percentile 
 show no data. Generate sustained traffic and select a time range that contains it before
 diagnosing the dashboard itself.
 
-The repository's versioned k6 workloads will provide reproducible traffic for dashboard
-demonstrations and failure investigations.
+Versioned k6 workloads are planned but not yet present in the repository.
+Use the controlled application scenarios and local validator for current demonstrations.
 
 ## Evidence
 

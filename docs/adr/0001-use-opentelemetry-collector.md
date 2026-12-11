@@ -15,6 +15,16 @@ Use the OpenTelemetry Collector as the telemetry gateway. Applications send OTLP
 
 Application instrumentation remains independent of Prometheus, Loki, Tempo, CloudWatch, and X-Ray. Local and hybrid exporter sets use separate, validated configuration.
 
+## Implementation status
+
+This accepted decision describes the target architecture. The current local
+Collector configuration implements memory limiting, batching, and application-log
+resource enrichment. Trace sampling is configured in the application (100% in
+local Compose). Centralized sampling, secret-attribute filtering, additional
+exporter resilience controls, and the hybrid exporter configuration remain
+planned or require separate validation. The criteria below are acceptance
+requirements, not a report that they have all passed.
+
 ## Consequences
 
 **Benefits**

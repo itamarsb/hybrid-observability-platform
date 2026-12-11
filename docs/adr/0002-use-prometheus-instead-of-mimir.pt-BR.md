@@ -15,6 +15,17 @@ Utilizar Prometheus para métricas, Loki para logs, Tempo para traces e Grafana 
 
 O Prometheus é preferido ao Mimir como back-end inicial de métricas porque a carga de trabalho prevista pode ser atendida por uma única instância e não justifica os serviços adicionais e o custo operacional do Mimir.
 
+## Estado de implementação
+
+A stack local e as fontes de dados provisionadas estão implementadas. A execução
+de integração documentada de 2026-11-20 verifica métricas no nível da rota e a
+correlação da mesma requisição entre a resposta, os logs do Loki e um trace no
+Tempo. Os exemplares de métricas do Prometheus não são necessários nem validados
+por essa verificação. A navegação por links no Grafana, a navegação reversa e a
+persistência após reinicialização exigem evidências separadas. Os critérios de
+validação abaixo descrevem a aceitação pretendida. Consulte o
+[Registro de validação da correlação HTTP](../operations/http-correlation-validation-2026-11-20.pt-BR.md).
+
 ## Consequências
 
 **Benefícios**

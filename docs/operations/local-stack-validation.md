@@ -17,10 +17,11 @@ Actions. It uses only the Python standard library and the Docker CLI.
 - Python 3.12 or later;
 - Docker Engine or Docker Desktop with Docker Compose v2;
 - the Docker daemon running;
-- local ports `3000`, `3100`, `3200`, `4317`, `4318`, `8000`, `8888`, `8889`, and
-  `9090` available;
+- host loopback TCP ports `3000`, `3100`, `3200`, `4317`, `4318`, `8000`,
+  `8888`, `8889`, `9090`, `13133`, and `24224` available, plus UDP `24224`;
 - permission to build images and start containers.
 
+The validator runs independently of the application package's Python version constraint.
 Run all commands from the repository root.
 
 ## Run the validation
@@ -67,20 +68,24 @@ The checks run in a fixed order and stop at the first failure:
 2. build and start the local stack with Docker Compose;
 3. confirm that all six Compose services are running and healthy;
 4. query the OpenTelemetry Collector health endpoint;
-5. query the Prometheus, Loki, Tempo, and Grafana health endpoints;
-6. query the application liveness and readiness endpoints;
-7. confirm that the Prometheus scrape targets are up;
-8. generate deterministic application, latency, and controlled-error requests;
-9. confirm that custom application metrics reached Prometheus;
-10. confirm that structured application logs reached Loki;
-11. confirm that application traces reached Tempo;
-12. issue another controlled HTTP 503 and require its `trace_id` in the JSON response;
-13. confirm the route/status metric exists in Prometheus, the structured error log
-    with the same trace ID exists in Loki, and a matching HTTP server span exists
-    under that exact trace ID in Tempo.
+5. query the Prometheus health endpoint;
+6. query the Loki readiness endpoint;
+7. query the Tempo readiness endpoint;
+8. query the Grafana health endpoint;
+9. query the application liveness endpoint;
+10. query the application readiness endpoint;
+11. confirm that the Prometheus scrape targets are up;
+12. generate deterministic application, latency, and controlled-error requests;
+13. confirm that custom application metrics reached Prometheus;
+14. confirm that structured application logs reached Loki;
+15. confirm that application traces reached Tempo;
+16. issue another controlled HTTP 503, require its `trace_id` in the JSON
+    response, confirm the route/status metric in Prometheus, and verify a
+    structured Loki error log and a matching Tempo HTTP server span with that
+    exact trace ID.
 
-The final three operations form **one additional validator check**, making
-16 checks in total. Prometheus metrics are route-level aggregates; the
+The sixteenth item is **one composite correlation check**. The first 15
+checks and the composite check make 16 checks in total. Prometheus metrics are route-level aggregates; the
 per-request correlation is established by the response, Loki, and Tempo.
 The new correlation parser is covered by offline unit tests. A successful local
 16/16 integration run on 2026-11-20 is documented in the

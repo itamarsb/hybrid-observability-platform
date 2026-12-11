@@ -17,6 +17,13 @@ Enabling hybrid mode must not require application source changes. Terraform owns
 
 The presence of AWS credentials must never enable export automatically.
 
+## Implementation status
+
+Only local mode is implemented. The repository currently contains no Terraform
+AWS infrastructure or enabled AWS exporters. The accepted hybrid design and
+its validation criteria below remain planned; no AWS integration, cost,
+exporter-failure, or resource-cleanup test result is claimed here.
+
 ## Consequences
 
 **Benefits**
@@ -36,7 +43,7 @@ The presence of AWS credentials must never enable export automatically.
 - local mode makes no AWS API calls;
 - hybrid mode exports only approved signals and attributes;
 - AWS failure does not interrupt local collection;
-- Terraform destroy and a post-destroy inventory confirm cleanup;
+- `terraform destroy` and a post-destroy inventory confirm cleanup;
 - cost and ingestion volume are reviewed after each demonstration window.
 
 ## Alternatives considered

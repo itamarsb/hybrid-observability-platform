@@ -24,6 +24,17 @@ A telemetria de execução, os bancos de dados dos back-ends e os resultados ger
 
 A retenção é combinada com amostragem de traces, controle dos níveis de log, limites de cardinalidade, duração limitada dos testes e monitoramento do armazenamento. Os comandos de limpeza devem atingir exclusivamente os volumes pertencentes a este projeto Docker Compose.
 
+## Estado de implementação
+
+A configuração local versionada define retenção de 48 horas no Prometheus
+(com limite adicional de tamanho de 2 GB), 24 horas no Loki e retenção de
+blocos de 24 horas no Tempo. São políticas configuradas, não evidências de
+tempos de expiração medidos ou de consumo de armazenamento. A exclusão no Loki
+é assíncrona; a retenção não garante remoção imediata no limite temporal. A meta
+do CloudWatch Logs aplica-se somente ao modo AWS planejado. Testes de expiração,
+limite de armazenamento e limpeza seletiva permanecem atividades separadas de
+aceitação.
+
 ## Consequências
 
 **Benefícios**

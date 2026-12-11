@@ -73,9 +73,13 @@ and telemetry flows.
 
 ### Prerequisites
 
-- Python 3.12 or later;
+- Python 3.12 or later for the standalone validator (Python 3.12 or 3.13 for
+  native application development, as specified in `app/pyproject.toml`);
 - Docker Engine or Docker Desktop with Docker Compose v2;
 - Git.
+
+The complete list of required host ports is in the
+[Local Stack Validation](docs/operations/local-stack-validation.md) guide.
 
 Clone the repository and enter its directory:
 

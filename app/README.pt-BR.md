@@ -6,7 +6,8 @@ Carga de trabalho FastAPI instrumentada, utilizada pelo [Hybrid Observability Pl
 
 ## Requisitos
 
-- Python 3.12
+- Python 3.12 ou 3.13 (`>=3.12,<3.14` em `pyproject.toml`); o CI e o
+  contêiner utilizam Python 3.12
 - Docker, opcional para execução local em contêiner
 - OpenTelemetry Collector, necessário apenas quando a exportação de telemetria está habilitada
 
@@ -16,8 +17,6 @@ A partir do diretório `app`:
 
 ```bash
 python -m venv .venv
-python -m pip install --upgrade pip
-python -m pip install --editable ".[dev]"
 ```
 
 Ative o ambiente virtual.
@@ -33,6 +32,16 @@ No Windows PowerShell:
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
+
+Com o ambiente virtual ativo, confirme o interpretador e instale as dependências:
+
+```bash
+python -c "import sys; print(sys.executable)"
+python -m pip install --upgrade pip
+python -m pip install --editable ".[dev]"
+```
+
+O caminho do interpretador deve apontar para o diretório `.venv` antes de instalar as dependências.
 
 ## Execução local
 
@@ -122,7 +131,7 @@ Os logs da aplicação e do Uvicorn são escritos em JSON estruturado na saída 
 - ID de trace, quando há um trace ativo;
 - ID de span, quando há um span ativo.
 
-A aplicação não envia logs diretamente ao Loki. A plataforma local coletará a saída dos contêineres por meio do OpenTelemetry Collector e a encaminhará ao Loki.
+A aplicação não envia logs diretamente ao Loki. Na implantação atual com Compose, o driver de logs Fluentd do Docker encaminha a saída padrão da aplicação ao receptor Fluent Forward do Collector. O Collector acrescenta atributos de recurso da aplicação e exporta os logs ao Loki via OTLP/HTTP. A execução isolada sem esse pipeline de logs não entrega automaticamente os logs da saída padrão ao Loki.
 
 ### Traces
 
@@ -166,7 +175,7 @@ Aplique a formatação automática quando necessário:
 ruff format src tests
 ```
 
-A configuração dos testes exige cobertura mínima de 85% das instruções e habilita a cobertura de ramificações (branch coverage). Os testes de métricas utilizam um leitor OpenTelemetry em memória e não exigem um Collector em execução.
+A configuração dos testes habilita a cobertura de ramificações (branch coverage) e exige cobertura global reportada de pelo menos 85%. Os testes de métricas utilizam um leitor OpenTelemetry em memória e não exigem um Collector em execução.
 
 ## Execução em contêiner
 
@@ -176,12 +185,12 @@ Construa a imagem do contêiner a partir do diretório `app`:
 docker build --tag hybrid-observability-api:local .
 ```
 
-Execute o contêiner sem exportação de telemetria:
+Execute o contêiner sem exportação de telemetria. A porta publicada fica restrita ao loopback do host para testes locais:
 
 ```bash
 docker run --rm \
   --name hybrid-observability-api \
-  --publish 8000:8000 \
+  --publish 127.0.0.1:8000:8000 \
   --env OTEL_SDK_DISABLED=true \
   hybrid-observability-api:local
 ```
@@ -191,7 +200,7 @@ No Windows PowerShell, o mesmo contêiner pode ser iniciado com:
 ```powershell
 docker run --rm `
   --name hybrid-observability-api `
-  --publish 8000:8000 `
+  --publish 127.0.0.1:8000:8000 `
   --env OTEL_SDK_DISABLED=true `
   hybrid-observability-api:local
 ```
@@ -245,4 +254,4 @@ $env:OTEL_METRIC_EXPORT_INTERVAL = "10000"
 uvicorn hybrid_observability.main:app --host 127.0.0.1 --port 8000
 ```
 
-O Docker Compose configurará o endpoint do Collector como `http://otel-collector:4317` e utilizará um intervalo de exportação de métricas mais curto para demonstrações locais.
+O Docker Compose configura o endpoint do Collector como `http://otel-collector:4317` e define o intervalo de exportação de métricas como 5000 milissegundos para demonstrações locais.

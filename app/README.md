@@ -6,7 +6,8 @@ Instrumented FastAPI workload used by the [Hybrid Observability Platform](../REA
 
 ## Requirements
 
-- Python 3.12
+- Python 3.12 or 3.13 (`>=3.12,<3.14` in `pyproject.toml`); CI and the
+  container use Python 3.12
 - Docker, optional for local container execution
 - OpenTelemetry Collector, required only when telemetry export is enabled
 
@@ -16,8 +17,6 @@ From the `app` directory:
 
 ```bash
 python -m venv .venv
-python -m pip install --upgrade pip
-python -m pip install --editable ".[dev]"
 ```
 
 Activate the virtual environment.
@@ -33,6 +32,16 @@ On Windows PowerShell:
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
+
+With the virtual environment active, verify the interpreter and install the dependencies:
+
+```bash
+python -c "import sys; print(sys.executable)"
+python -m pip install --upgrade pip
+python -m pip install --editable ".[dev]"
+```
+
+The interpreter path must point to the `.venv` directory before installing dependencies.
 
 ## Run locally
 
@@ -122,7 +131,7 @@ Application and Uvicorn logs are written as structured JSON to standard output. 
 - trace ID, when an active trace is available;
 - span ID, when an active span is available.
 
-The application does not send logs directly to Loki. The local platform will collect container output through the OpenTelemetry Collector and route it to Loki.
+The application does not send logs directly to Loki. In the current Compose deployment, the Docker Fluentd logging driver forwards application stdout to the Collector's Fluent Forward receiver. The Collector adds application resource attributes and exports the logs to Loki over OTLP/HTTP. Standalone execution without that logging pipeline does not automatically deliver stdout logs to Loki.
 
 ### Traces
 
@@ -166,7 +175,7 @@ Apply automatic formatting when necessary:
 ruff format src tests
 ```
 
-The test configuration requires at least 85% statement coverage and enables branch coverage. Metric tests use an in-memory OpenTelemetry reader and do not require a running Collector.
+The test configuration enables branch coverage and requires an overall reported coverage of at least 85%. Metric tests use an in-memory OpenTelemetry reader and do not require a running Collector.
 
 ## Container execution
 
@@ -176,12 +185,12 @@ Build the container image from the `app` directory:
 docker build --tag hybrid-observability-api:local .
 ```
 
-Run the container without telemetry export:
+Run the container without telemetry export. The published port is restricted to host loopback for local testing:
 
 ```bash
 docker run --rm \
   --name hybrid-observability-api \
-  --publish 8000:8000 \
+  --publish 127.0.0.1:8000:8000 \
   --env OTEL_SDK_DISABLED=true \
   hybrid-observability-api:local
 ```
@@ -191,7 +200,7 @@ On Windows PowerShell, the same container can be started with:
 ```powershell
 docker run --rm `
   --name hybrid-observability-api `
-  --publish 8000:8000 `
+  --publish 127.0.0.1:8000:8000 `
   --env OTEL_SDK_DISABLED=true `
   hybrid-observability-api:local
 ```
@@ -245,4 +254,4 @@ $env:OTEL_METRIC_EXPORT_INTERVAL = "10000"
 uvicorn hybrid_observability.main:app --host 127.0.0.1 --port 8000
 ```
 
-Docker Compose will configure the Collector endpoint as `http://otel-collector:4317` and use a shorter metric export interval for local demonstrations.
+Docker Compose configures the Collector endpoint as `http://otel-collector:4317` and sets the metric export interval to 5000 milliseconds for local demonstrations.
